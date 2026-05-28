@@ -1,0 +1,187 @@
+[![Deploy with Vercel](https://img.shields.io/badge/status-active-success)
+[![Deploy with Vercel](https://img.shields.io/badge/license-MIT-blue)
+
+Cloudflare Workers/Pages 用量监控
+
+一个基于 Cloudflare Workers 开发的用量监控工具，可以实时监控多个 Cloudflare 账户的 Workers 和 Pages 服务请求使用情况。
+
+
+![img](./img.png)
+
+## ✨ 功能特点
+
+**·** 🎯 多账户支持 - 同时监控多个 Cloudflare 账户
+
+**·** 📊 实时数据 - 显示 Workers 和 Pages 的请求量和使用情况
+
+**·** 🎨 美观界面 - 现代化、响应式的仪表板界面
+
+**·** 🌙 主题切换 - 支持亮色/暗色主题
+
+**·** ⚡ 快速响应 - 使用并发查询优化性能
+
+**·** 🔄 自动刷新 - 每5分钟自动更新数据
+
+**·** 📱 移动友好 - 完美适配各种屏幕尺寸
+
+
+## 🚀 快速开始
+
+**前提条件**
+
+**1** Cloudflare 账户ID
+
+![Deploy with Vercel](https://zru.qzz.io/raw/z/IMG_0056.jpeg)
+
+**2** Cloudflare账户API密钥
+
+![Deploy with Vercel](https://zru.qzz.io/raw/z/IMG_0057.jpeg)
+
+**部署步骤**
+
+**1.** 克隆或下载项目
+   ```bash
+   git clone <repository-url>
+   cd workers-usage-monitor
+   ```
+**2.** 配置与环境变量
+
+   选择Pages部署，构建输出目录为 ```public```
+
+![Deploy with Vercel](https://zru.qzz.io/raw/z/IMG_0058.jpeg)
+
+   在 Cloudflare Pages 控制台中设置 EDGE 环境变量，格式如下：
+   ```json
+   [
+ {
+    "name": "这里名称随意,例如:账户1",
+    "token": "Cloudflare账户API密钥",
+    "accountId": "Cloudflare 账户ID",
+    "total": 100000
+  },
+  {
+    "name": "这里名称随意,例如:账户2",
+    "token": "Cloudflare账户API密钥",
+    "accountId": "Cloudflare 账户ID",
+    "total": 100000
+  }
+   多帐号以此类推……
+   ]
+   ```
+**4.** 访问监控面板
+   打开 Pages 的 URL 即可访问监控面板。
+
+## ⚙️ 配置说明
+
+环境变量
+| 变量名 | 类型 | 必须 |
+|--|--|--|
+|EDGE|密钥|是|
+
+**API 密钥权限**
+
+确保 API 密钥具有以下权限：
+
+**·** Account Analytics: Read
+
+## 🎯 使用方法
+
+**基本操作**
+
+**1.** 查看总览：首页显示所有账户的总览统计
+
+**2.** 切换账户：点击"查看账号"下拉菜单选择特定账户
+
+**3.** 刷新数据：点击"刷新数据"按钮手动更新
+
+**4.** 主题切换：点击主题切换按钮切换亮色/暗色模式
+
+## 📊 数据说明
+
+监控指标
+
+**·** Pages 请求数：Cloudflare Pages 函数的调用次数
+
+**·** Workers 请求数：Cloudflare Workers 的调用次数
+
+**·** 剩余额度：总配额减去已使用量
+
+**·** 使用百分比：剩余额度占总配额的百分比
+
+**状态指示**
+
+**·** 🟢 充足：剩余额度 ≥ 70%
+
+**·** 🟡 警告：剩余额度 30% - 70%
+
+**·** 🔴 不足：剩余额度 < 30%
+
+## 🔧 技术细节
+
+**架构设计**
+
+```
+用户请求 → Cloudflare Worker → Cloudflare GraphQL API → 数据处理 → 响应返回
+```
+
+**性能优化**
+
+**·** 并发查询：同时查询多个账户，大幅减少等待时间
+
+**·** 智能缓存：2分钟缓存机制，减少 API 调用
+
+**·** 重试机制：自动重试失败的请求
+
+**·** 错误隔离：单个账户失败不影响其他账户
+
+## 技术栈
+
+**·** 运行时：Cloudflare Pages
+
+**·** 前端：原生 HTML/CSS/JavaScript
+
+**·** API：Cloudflare GraphQL API
+
+**·** 部署：Cloudflare 边缘网络
+
+自定义配置
+
+修改代码中的常量来调整行为：
+
+```javascript
+// 调整并发限制
+const CONCURRENT_LIMIT = 5;
+
+// 调整缓存时间
+const ttl = 2 * 60 * 1000; // 2分钟
+
+// 调整重试策略
+const maxRetries = 2;
+const retryDelay = 1000;
+```
+
+## ⚠️ 注意事项
+
+**1.** API 限制：Cloudflare API 有速率限制，请合理配置刷新频率
+
+**2.** 权限安全：妥善保管 API 密钥，使用最小权限原
+
+**3.** 数据延迟：监控数据可能有几分钟的延迟
+
+**4.** 配额计算：确保配置的总配额与实际账户配额一致
+
+## 📄 许可证
+
+本项目基于 MIT 许可证开源 - 查看 LICENSE 文件了解详情。
+
+## 🙏 致谢
+
+**·** Cloudflare Workers
+**·** Cloudflare GraphQL API
+**·** 所有贡献者和用户
+
+---
+
+有问题？ 请提交 Issue 或联系维护者。
+
+觉得有用？ 请给个 ⭐️ 支持一下！
